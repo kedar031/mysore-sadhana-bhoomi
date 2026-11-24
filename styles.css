@@ -273,20 +273,13 @@ h2 {
   margin-top: 8px;
 }
 
-.purpose {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 22px;
-  align-items: stretch;
-}
-.purpose-card, .free-stay {
+.purpose-card {
   background: #f4ead6;
   border-left: 4px solid var(--gold);
   padding: 22px 24px;
   border-radius: 4px;
 }
-.purpose-card p, .free-stay p { margin: 0; font-size: 17px; }
-.free-stay { display: flex; align-items: center; }
+.purpose-card p { margin: 0; font-size: 17px; }
 
 .lab {
   background: #fff8ec;
