@@ -390,7 +390,7 @@ h2 {
 
 .donate-layout {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1fr 1fr;
   gap: 22px;
   align-items: start;
 }
@@ -411,17 +411,20 @@ th {
 td { padding: 12px 14px; border-bottom: 1px solid var(--line); }
 tr:last-child td { border-bottom: 0; }
 td:last-child { font-weight: 700; color: var(--maroon); white-space: nowrap; }
+.cost-table tfoot td { background: #f4ead6; border-bottom: 0; }
 .pay-card {
   background: white;
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 18px;
+  margin-top: 22px;
 }
 .pay-top {
   display: grid;
-  grid-template-columns: 168px 1fr;
+  grid-template-columns: 168px minmax(220px, 420px);
   gap: 14px;
   align-items: center;
+  justify-content: start;
 }
 .qr {
   background: white;
