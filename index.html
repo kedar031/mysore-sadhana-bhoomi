@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="kn">
+<html lang="kn" data-title-kn="ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ | ಸಾಧನೆ · ಅಧ್ಯಯನ · ಧ್ಯಾನ · ಸೇವೆ" data-title-en="Mysuru Sadhana Bhoomi | Practice · Study · Meditation · Seva">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,11 +12,19 @@ try {
   if (sessionStorage.getItem("msb-lang") === "en") {
     document.documentElement.lang = "en";
     document.documentElement.classList.add("lang-en");
+    var enTitle = document.documentElement.dataset.titleEn;
+    if (enTitle) document.title = enTitle;
   }
 } catch (e) {}
 </script>
 </head>
-<body>
+<body class="has-sitenav">
+<aside class="sitenav">
+  <p class="sitenav-label"><span class="kn">ಈ ತಾಣ</span><span class="en">This site</span></p>
+    <a href="index.html" aria-current="page"><span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ</span><span class="en">Mysuru Sadhana Bhoomi</span></a>
+    <a href="about.html"><span class="kn">ನನ್ನ ಪರಿಚಯ</span><span class="en">About me</span></a>
+    <a href="patha.html"><span class="kn">ಪಾಠದ ವೇಳಾಪಟ್ಟಿ</span><span class="en">Patha timetable</span></a>
+</aside>
 <header class="topbar">
   <div class="wrap nav">
     <a class="brand" href="#home">
@@ -28,6 +36,11 @@ try {
       </small>
     </a>
     <nav class="links" id="navlinks">
+      <div class="site-links">
+      <a href="index.html" aria-current="page"><span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ</span><span class="en">Mysuru Sadhana Bhoomi</span></a>
+      <a href="about.html"><span class="kn">ನನ್ನ ಪರಿಚಯ</span><span class="en">About me</span></a>
+      <a href="patha.html"><span class="kn">ಪಾಠದ ವೇಳಾಪಟ್ಟಿ</span><span class="en">Patha timetable</span></a>
+      </div>
       <a href="#about"><span class="kn">ಉದ್ದೇಶ</span><span class="en">Vision</span></a>
       <a href="#campus"><span class="kn">ಆವರಣ</span><span class="en">Campus</span></a>
       <a href="#land"><span class="kn">ಭೂಮಿ</span><span class="en">The Land</span></a>
@@ -85,6 +98,7 @@ try {
       </figure>
     </div>
   </section>
+
 
   <section class="section white" id="about">
     <div class="wrap">
@@ -386,8 +400,8 @@ try {
     <div class="wrap reveal">
       <h2><span class="kn">ಈ ಪವಿತ್ರ ಸಂಕಲ್ಪದಲ್ಲಿ ಕೈಜೋಡಿಸಿ</span><span class="en">Join this sacred work</span></h2>
       <p>
-        <span class="kn">ಕಂಪ್ಲಿ ಶೇಷಗಿರಿಯಾಚಾರ್ಯ ಜೋಯಿಸ್</span>
-        <span class="en">Kampli Sheshagiriyacharya Jois</span>
+        <span class="kn">ಕಂಪ್ಲಿ ಶೇಷಗಿರಿ ಆಚಾರ್ಯ ಜೋಯಿಸ್</span>
+        <span class="en">Kampli Sheshagiri Achar Jois</span>
       </p>
       <p>
         <span class="kn">ಮಧುಕರ ವೃತ್ತಿ · ಮಧ್ವಶಾಸ್ತ್ರ ಪಾಠಕರು, ಬೆಂಗಳೂರು</span>
@@ -404,6 +418,11 @@ try {
 
 <footer class="footer">
   <div class="wrap">
+    <nav class="footer-pages">
+      <a href="index.html" aria-current="page"><span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ</span><span class="en">Mysuru Sadhana Bhoomi</span></a>
+      <a href="about.html"><span class="kn">ನನ್ನ ಪರಿಚಯ</span><span class="en">About me</span></a>
+      <a href="patha.html"><span class="kn">ಪಾಠದ ವೇಳಾಪಟ್ಟಿ</span><span class="en">Patha timetable</span></a>
+    </nav>
     <span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ · K. Shettihalli, Srirangapatna · ಸಾಧನೆ · ಅಧ್ಯಯನ · ಧ್ಯಾನ · ಸೇವೆ</span>
     <span class="en">Mysuru Sadhana Bhoomi · K. Shettihalli, Srirangapatna · Practice · Study · Meditation · Seva</span>
   </div>
@@ -418,9 +437,8 @@ function setLanguage(language) {
   const english = language === "en";
   document.documentElement.classList.toggle("lang-en", english);
   document.documentElement.lang = english ? "en" : "kn";
-  document.title = english
-    ? "Mysuru Sadhana Bhoomi | Practice · Study · Meditation · Seva"
-    : "ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ | ಸಾಧನೆ · ಅಧ್ಯಯನ · ಧ್ಯಾನ · ಸೇವೆ";
+  const titles = document.documentElement.dataset;
+  document.title = english ? titles.titleEn : titles.titleKn;
   try { sessionStorage.setItem("msb-lang", language); } catch (e) {}
   nav.classList.remove("open");
 }

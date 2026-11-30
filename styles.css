@@ -56,6 +56,47 @@ a:focus-visible, button:focus-visible {
 }
 .wrap { width: min(1120px, 92vw); margin: auto; }
 
+.sitenav {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 232px;
+  padding: 28px 16px;
+  background: var(--maroon2);
+  color: #fff7e9;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: auto;
+}
+.sitenav-label {
+  margin: 0 8px 12px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #e4c98a;
+  font-weight: 700;
+}
+.sitenav a {
+  display: block;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: #fff7e9;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.sitenav a:hover { background: #ffffff18; }
+.sitenav a[aria-current="page"] {
+  background: #fff7e9;
+  color: var(--maroon2);
+}
+body.has-sitenav { padding-left: 232px; }
+body.has-sitenav .wrap { width: min(1120px, calc(100% - 48px)); }
+.site-links { display: none; }
+.site-links a[aria-current="page"] { color: var(--maroon); }
+
 .topbar {
   position: sticky;
   top: 0;
@@ -86,7 +127,7 @@ a:focus-visible, button:focus-visible {
 }
 .links {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   align-items: center;
   font-size: 14px;
   color: #594a38;
@@ -410,7 +451,7 @@ th {
 }
 td { padding: 12px 14px; border-bottom: 1px solid var(--line); }
 tr:last-child td { border-bottom: 0; }
-td:last-child { font-weight: 700; color: var(--maroon); white-space: nowrap; }
+.donate-layout td:last-child { font-weight: 700; color: var(--maroon); white-space: nowrap; }
 .cost-table tfoot td { background: #f4ead6; border-bottom: 0; }
 .pay-card {
   background: white;
@@ -491,6 +532,78 @@ td:last-child { font-weight: 700; color: var(--maroon); white-space: nowrap; }
   font-size: 13px;
   background: #f0e6d2;
 }
+.footer-pages {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.footer-pages a[aria-current="page"] { color: var(--maroon); }
+
+.bio-intro {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.bio-intro img {
+  display: block;
+  width: 100%;
+  border: 6px solid white;
+  box-shadow: 0 12px 35px #36220d1a;
+}
+.story h3 {
+  color: var(--maroon);
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 32px 0 10px;
+}
+.story p { margin: 0 0 14px; }
+.story ul, .story ol { margin: 0 0 14px; padding-left: 1.25em; }
+.story li { margin: 4px 0; }
+.story a:not(.btn) {
+  color: var(--maroon);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.story .btn { color: white; text-decoration: none; }
+.questions {
+  background: #f4ead6;
+  border-left: 4px solid var(--gold);
+  padding: 8px 18px 8px 36px;
+  border-radius: 4px;
+}
+.resource-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 18px;
+  list-style: none;
+  padding: 0;
+}
+.resource-list a { font-weight: 700; }
+.table-scroll { overflow-x: auto; }
+table.schedule { min-width: 640px; }
+table.schedule td { vertical-align: top; }
+table.schedule.weekdays td:nth-child(1),
+table.schedule.weekend td:nth-child(1),
+table.schedule.weekend td:nth-child(2) { white-space: nowrap; }
+table.schedule.weekdays td:nth-child(2),
+table.schedule.weekend td:nth-child(3) {
+  font-weight: 700;
+  color: var(--maroon);
+  white-space: nowrap;
+}
+.updated {
+  display: inline-block;
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+#timetable { scroll-margin-top: 96px; }
 
 .reveal {
   opacity: 0;
@@ -499,7 +612,21 @@ td:last-child { font-weight: 700; color: var(--maroon); white-space: nowrap; }
 }
 .reveal.visible { opacity: 1; transform: none; }
 
-@media (max-width: 980px) {
+@media (max-width: 1240px) {
+  body.has-sitenav { padding-left: 0; }
+  body.has-sitenav .wrap { width: min(1120px, 92vw); }
+  .sitenav { display: none; }
+  .site-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding-bottom: 12px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 700;
+  }
   .links {
     display: none;
     position: absolute;
@@ -516,7 +643,7 @@ td:last-child { font-weight: 700; color: var(--maroon); white-space: nowrap; }
   .links.open { display: flex; }
   .menu-btn { display: block; }
   .nav > .btn { display: none; }
-  .hero-grid, .legend, .photo-grid, .purpose, .practices, .donate-layout, .pay-top {
+  .hero-grid, .legend, .photo-grid, .purpose, .practices, .donate-layout, .pay-top, .bio-intro, .resource-list {
     grid-template-columns: 1fr;
   }
   .phases { grid-template-columns: 1fr 1fr; }
@@ -529,6 +656,21 @@ td:last-child { font-weight: 700; color: var(--maroon); white-space: nowrap; }
   .phases, .practices { grid-template-columns: 1fr; }
   .tagline { font-size: 17px; }
   .lab h3 { font-size: 22px; }
+  table.schedule { min-width: 0; }
+  table.schedule thead { display: none; }
+  table.schedule,
+  table.schedule tbody,
+  table.schedule tr,
+  table.schedule td { display: block; width: auto; white-space: normal; }
+  table.schedule tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  table.schedule td { border: 0; padding: 2px 0; }
+  table.schedule.weekdays td:nth-child(1),
+  table.schedule.weekdays td:nth-child(2),
+  table.schedule.weekend td:nth-child(1),
+  table.schedule.weekend td:nth-child(2),
+  table.schedule.weekend td:nth-child(3) { white-space: normal; }
+  table.schedule.weekdays td:nth-child(1),
+  table.schedule.weekend td:nth-child(2) { font-weight: 700; color: var(--ink); }
 }
 
 @media (prefers-reduced-motion: reduce) {
