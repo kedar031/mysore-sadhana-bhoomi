@@ -48,7 +48,7 @@ git commit -m "Add the dhyana sessions to current activities"
 git push -u origin HEAD
 ```
 
-Then open a pull request on GitHub. Say which page changed and that both languages were checked. Leave the merge to the person who looks after the site.
+Then open a pull request on GitHub. Say which page changed and that both languages were checked. 
 
 ## While editing
 
