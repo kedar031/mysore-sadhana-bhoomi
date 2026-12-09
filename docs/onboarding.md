@@ -14,7 +14,7 @@ There is no build step and no npm install.
 
 ## Two ways to help
 
-**Sending content.** Dhyana text, transcripts and YouTube links can be sent in the group or as a file. A GitHub account is not required for this. The work is tracked in `vasishtatapovan-activity-tracker.xlsx`.
+**Sending content.** Dhyana text, transcripts and YouTube links can be sent in the group or as a file. A GitHub account is not required for this. Open work is on the [activity tracker](https://docs.google.com/spreadsheets/d/1VCSCNYuHwxVuNR7t_vSaqURGg_doG5ARdLRGtUG2trU/edit?gid=0#gid=0) (Google Sheet).
 
 **Editing the site.** This needs a GitHub account. Send your GitHub username, the short name such as `kedar031`, not an email address. You will be added as a collaborator with permission to write. Admin access is not needed.
 

@@ -2,10 +2,12 @@ Namaskara.
 
 The site will move to www.vasishtatapovan.in. Please use the present site until then, and do not share the new address outside this group yet.
 
-Work list (3 items):
-https://github.com/kedar031/mysore-sadhana-bhoomi/blob/main/docs/vasishtatapovan-activity-tracker.xlsx
+Anybody willing to contribute, please send your GitHub id. I can add you as a collaborator.
 
-If you will edit the site:
+More instructions here:
 https://github.com/kedar031/mysore-sadhana-bhoomi/blob/main/docs/onboarding.md
 
-Content only — send it in this group.
+Tracker sheet — open items. For any row with no owner that interests you, please assign yourself:
+https://docs.google.com/spreadsheets/d/1VCSCNYuHwxVuNR7t_vSaqURGg_doG5ARdLRGtUG2trU/edit?gid=0#gid=0
+
+Content only (no GitHub needed) — send it in this group.
