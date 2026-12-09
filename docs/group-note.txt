@@ -1,17 +1,11 @@
 Namaskara.
 
-The website will move to www.vasishtatapovan.in. Until that address is ready, please keep using the site we already have.
+The site will move to www.vasishtatapovan.in. Please use the present site until then, and do not share the new address outside this group yet.
 
-Three pieces of work are open. They are listed in the sheet attached. Please put your name in the Owner column for anything you are taking up.
+Work list (3 items):
+https://github.com/kedar031/mysore-sadhana-bhoomi/blob/main/docs/vasishtatapovan-activity-tracker.xlsx
 
-1. Domain. Buying vasishtatapovan.in, pointing it at the site, and confirming that https opens with the padlock. Please do not share this new address outside the group until that check is done.
+If you will edit the site:
+https://github.com/kedar031/mysore-sadhana-bhoomi/blob/main/docs/onboarding.md
 
-2. Dhyana. The content of our dhyana sessions will go on the Current activities page. Please send the session name, a short description, the language, and who leads it.
-
-3. Patha. Sri BinduMadhaw is compiling the transcripts and YouTube links. Those will also go on the Current activities page, after each link has been opened and checked.
-
-The Mysuru Sadhana Bhoomi home page stays as it is. About me and Current activities stay on their own pages.
-
-If you will edit the site, please reply with your GitHub username (the short name, not an email). I will add you to the project. Please send the change as a pull request, so it can be looked at before it goes live. The short note attached explains how to see the site on your own computer and how to raise that pull request.
-
-If you are only sending content, you do not need GitHub. Send the material here.
+Content only — send it in this group.
