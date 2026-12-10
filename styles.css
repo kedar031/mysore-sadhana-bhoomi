@@ -313,6 +313,10 @@ h2 {
   color: var(--muted);
   margin-top: 8px;
 }
+.land-video {
+  margin: 22px 0 0;
+  text-align: center;
+}
 
 .purpose-card {
   background: #f4ead6;
