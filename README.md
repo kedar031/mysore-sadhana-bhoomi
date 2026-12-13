@@ -1,6 +1,6 @@
-# Mysuru Sadhana Bhoomi
+# Vasishtatapovana
 
-A bilingual static site for Mysuru Sadhana Bhoomi at K. Shettihalli, Srirangapatna. Kannada is the default. English is available from the language button.
+A bilingual static site for [vasishtatapovana.in](https://www.vasishtatapovana.in) — the tapovana project at K. Shettihalli, Srirangapatna. Kannada is the default. English is available from the language button.
 
 ## Run locally
 

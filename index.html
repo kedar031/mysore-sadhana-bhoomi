@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="kn" data-title-kn="ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ | ಸಾಧನೆ · ಅಧ್ಯಯನ · ಧ್ಯಾನ · ಸೇವೆ" data-title-en="Mysuru Sadhana Bhoomi | Practice · Study · Meditation · Seva">
+<html lang="kn" data-title-kn="ವಸಿಷ್ಠ ತಪೋವನ | ಸಾಧನೆ · ಅಧ್ಯಯನ · ಧ್ಯಾನ · ಸೇವೆ" data-title-en="Vasishtatapovana | Practice · Study · Meditation · Seva">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f0df">
-<meta name="description" content="ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ, K. Shettihalli, Srirangapatna. ಏಕಾಗ್ರ ಸಾಧನೆ, ಅಧ್ಯಯನ, ಧ್ಯಾನ ಮತ್ತು ಸೇವೆಗೆ ಒಂದು ಪವಿತ್ರ ತಾಣ.">
-<title>ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ | ಸಾಧನೆ · ಅಧ್ಯಯನ · ಧ್ಯಾನ · ಸೇವೆ</title>
+<meta name="description" content="ವಸಿಷ್ಠ ತಪೋವನ, K. Shettihalli, Srirangapatna. ಏಕಾಗ್ರ ಸಾಧನೆ, ಅಧ್ಯಯನ, ಧ್ಯಾನ ಮತ್ತು ಸೇವೆಗೆ ಒಂದು ಪವಿತ್ರ ತಾಣ.">
+<title>ವಸಿಷ್ಠ ತಪೋವನ | ಸಾಧನೆ · ಅಧ್ಯಯನ · ಧ್ಯಾನ · ಸೇವೆ</title>
 <link rel="stylesheet" href="styles.css">
 <script>
 try {
-  if (sessionStorage.getItem("msb-lang") === "en") {
+  var savedLang = sessionStorage.getItem("vtp-lang") || sessionStorage.getItem("msb-lang");
+  if (savedLang === "en") {
     document.documentElement.lang = "en";
     document.documentElement.classList.add("lang-en");
     var enTitle = document.documentElement.dataset.titleEn;
@@ -21,15 +22,16 @@ try {
 <body class="has-sitenav">
 <aside class="sitenav">
   <p class="sitenav-label"><span class="kn">ಈ ತಾಣ</span><span class="en">This site</span></p>
-    <a href="index.html" aria-current="page"><span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ</span><span class="en">Mysuru Sadhana Bhoomi</span></a>
+    <a href="index.html" aria-current="page"><span class="kn">ವಸಿಷ್ಠ ತಪೋವನ</span><span class="en">Vasishtatapovana</span></a>
     <a href="about.html"><span class="kn">ನನ್ನ ಪರಿಚಯ</span><span class="en">About me</span></a>
     <a href="patha.html"><span class="kn">ಪಾಠದ ವೇಳಾಪಟ್ಟಿ</span><span class="en">Patha timetable</span></a>
+    <a href="chintana-manthana.html"><span class="kn">ಚಿಂತನ-ಮಂಥನ</span><span class="en">Chintana-Manthana</span></a>
 </aside>
 <header class="topbar">
   <div class="wrap nav">
     <a class="brand" href="#home">
-      <span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ</span>
-      <span class="en">Mysuru Sadhana Bhoomi</span>
+      <span class="kn">ವಸಿಷ್ಠ ತಪೋವನ</span>
+      <span class="en">Vasishtatapovana</span>
       <small>
         <span class="kn">ಸಾಧನೆ · ಅಧ್ಯಯನ · ಧ್ಯಾನ · ಸೇವೆ</span>
         <span class="en">Practice · Study · Meditation · Seva</span>
@@ -37,9 +39,10 @@ try {
     </a>
     <nav class="links" id="navlinks">
       <div class="site-links">
-      <a href="index.html" aria-current="page"><span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ</span><span class="en">Mysuru Sadhana Bhoomi</span></a>
+      <a href="index.html" aria-current="page"><span class="kn">ವಸಿಷ್ಠ ತಪೋವನ</span><span class="en">Vasishtatapovana</span></a>
       <a href="about.html"><span class="kn">ನನ್ನ ಪರಿಚಯ</span><span class="en">About me</span></a>
       <a href="patha.html"><span class="kn">ಪಾಠದ ವೇಳಾಪಟ್ಟಿ</span><span class="en">Patha timetable</span></a>
+      <a href="chintana-manthana.html"><span class="kn">ಚಿಂತನ-ಮಂಥನ</span><span class="en">Chintana-Manthana</span></a>
       </div>
       <a href="#about"><span class="kn">ಉದ್ದೇಶ</span><span class="en">Vision</span></a>
       <a href="#campus"><span class="kn">ಆವರಣ</span><span class="en">Campus</span></a>
@@ -68,7 +71,7 @@ try {
     <div class="wrap hero-grid">
       <div class="hero-copy reveal">
         <p class="hero-mantra">|| <span class="kn">ಹರೇ ಕೃಷ್ಣ</span><span class="en">Hare Krishna</span> ||</p>
-        <h1><span class="kn">ಮೈಸೂರು<br>ಸಾಧನ ಭೂಮಿ</span><span class="en">Mysuru<br>Sadhana Bhoomi</span></h1>
+        <h1><span class="kn">ವಸಿಷ್ಠ<br>ತಪೋವನ</span><span class="en">Vasishta<br>Tapovana</span></h1>
         <p class="tagline">
           <span class="kn">ಏಕಾಗ್ರ ಮತ್ತು ನಿರಂತರ ಆಧ್ಯಾತ್ಮಿಕ ಸಾಧನೆಯ ಪವಿತ್ರ ತಾಣ</span>
           <span class="en">A sacred place for focused, uninterrupted spiritual practice</span>
@@ -89,8 +92,8 @@ try {
         </div>
       </div>
       <figure class="hero-art reveal">
-        <img class="kn" src="images/vision-kn.jpg" width="1024" height="764" alt="ಮೈಸೂರು ಸಾಧನ ಭೂಮಿಯ ಕಲ್ಪನಾ ನಕ್ಷೆ: ದೇವಾಲಯ, ಯಜ್ಞಶಾಲೆ, ಪುಷ್ಕರಿಣಿ, ಗೋಶಾಲೆ, ಗ್ರಂಥಾಲಯ, ತುಳಸಿವನ ಮತ್ತು ಲೋಕಪಾವನಿ ನದಿ">
-        <img class="en" src="images/vision-en.jpg" width="764" height="1024" alt="Illustrated plan of Mysuru Sadhana Bhoomi, showing the temple, yajna shala, pushkarini, cow shed, library, cottages and tulsi forest">
+        <img class="kn" src="images/vision-kn.jpg" width="1024" height="764" alt="ವಸಿಷ್ಠ ತಪೋವನದ ಕಲ್ಪನಾ ನಕ್ಷೆ: ದೇವಾಲಯ, ಯಜ್ಞಶಾಲೆ, ಪುಷ್ಕರಿಣಿ, ಗೋಶಾಲೆ, ಗ್ರಂಥಾಲಯ, ತುಳಸಿವನ ಮತ್ತು ಲೋಕಪಾವನಿ ನದಿ">
+        <img class="en" src="images/vision-en.jpg" width="764" height="1024" alt="Illustrated plan of Vasishtatapovana, showing the temple, yajna shala, pushkarini, cow shed, library, cottages and tulsi forest">
         <figcaption>
           <span class="kn">ಸಂಕಲ್ಪದ ನಕ್ಷೆ — ಇಲ್ಲಿ ನಿರ್ಮಾಣವಾಗಲಿರುವ ಆವರಣ</span>
           <span class="en">The plan — what this ground is being prepared to hold</span>
@@ -109,8 +112,8 @@ try {
       <div class="purpose">
         <div class="purpose-card reveal">
           <p>
-            <span class="kn">ಭಗವಂತನು ಶಾಸ್ತ್ರಗಳಲ್ಲಿ ತಿಳಿಸಿದಂತೆ ಮುಕ್ತಿಪಥಕ್ಕೆ ಹೊರಟು ನಿಂತ ಸಾಧಕನಿಗೆ ಏಕಾಗ್ರವಾದ, ನಿರಂತರವಾದ ಸಾಧನೆ ಸಾಧ್ಯವಾಗಲೆಂದು — ಸಾಧಕರ ವಾತಾವರಣ ಮತ್ತು ಸಾಧನೆಗೆ ಪೂರಕವಾದ ಪರಿಸರದ ನಿರ್ಮಾಣಕ್ಕಾಗಿ ಕೈಗೊಂಡಿರುವ ಪವಿತ್ರ ಸಂಕಲ್ಪ, ಮತ್ತು ಅದರ ಪ್ರಾಯೋಗಿಕ ವ್ಯವಸ್ಥೆಯೇ <b>ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ</b>.</span>
-            <span class="en">For a seeker who has set out on the path of moksha as the shastras describe it, practice has to be steady and uninterrupted. <b>Mysuru Sadhana Bhoomi</b> is the sacred resolve to build that setting, and the practical arrangement that makes the resolve livable.</span>
+            <span class="kn">ಭಗವಂತನು ಶಾಸ್ತ್ರಗಳಲ್ಲಿ ತಿಳಿಸಿದಂತೆ ಮುಕ್ತಿಪಥಕ್ಕೆ ಹೊರಟು ನಿಂತ ಸಾಧಕನಿಗೆ ಏಕಾಗ್ರವಾದ, ನಿರಂತರವಾದ ಸಾಧನೆ ಸಾಧ್ಯವಾಗಲೆಂದು — ಸಾಧಕರ ವಾತಾವರಣ ಮತ್ತು ಸಾಧನೆಗೆ ಪೂರಕವಾದ ಪರಿಸರದ ನಿರ್ಮಾಣಕ್ಕಾಗಿ ಕೈಗೊಂಡಿರುವ ಪವಿತ್ರ ಸಂಕಲ್ಪ, ಮತ್ತು ಅದರ ಪ್ರಾಯೋಗಿಕ ವ್ಯವಸ್ಥೆಯೇ <b>ವಸಿಷ್ಠ ತಪೋವನ</b>.</span>
+            <span class="en">For a seeker who has set out on the path of moksha as the shastras describe it, practice has to be steady and uninterrupted. <b>Vasishtatapovana</b> is the sacred resolve to build that setting, and the practical arrangement that makes the resolve livable.</span>
           </p>
         </div>
       </div>
@@ -120,7 +123,7 @@ try {
   <section class="section" id="campus">
     <div class="wrap">
       <div class="section-head reveal">
-        <div class="eyebrow"><span class="kn">ಸಾಧನ ಭೂಮಿಯಲ್ಲಿ</span><span class="en">On the plan</span></div>
+        <div class="eyebrow"><span class="kn">ತಪೋವನದ ನಕ್ಷೆಯಲ್ಲಿ</span><span class="en">On the plan</span></div>
         <h2><span class="kn">ಏನೇನು ಇರಲಿದೆ?</span><span class="en">What will stand here</span></h2>
         <p>
           <span class="kn">ಮೇಲಿನ ನಕ್ಷೆಯಲ್ಲಿರುವ ಒಂಬತ್ತು ಅಂಗಗಳು. ನಿತ್ಯಾನುಷ್ಠಾನ, ಅಧ್ಯಯನ, ಧ್ಯಾನ ಮತ್ತು ಸೇವೆಗೆ ಇವು ಪೂರಕ.</span>
@@ -163,16 +166,16 @@ try {
       </div>
       <div class="photo-grid">
         <figure class="reveal">
-          <img src="images/land-today.jpg" width="1024" height="768" alt="ಸಾಧನ ಭೂಮಿಯ ಹಸಿರು ಹೊಲ, ತೆಂಗಿನ ಮರಗಳು ಮತ್ತು ಹಾದಿ">
+          <img src="images/land-today.jpg" width="1024" height="768" alt="ವಸಿಷ್ಠ ತಪೋವನದ ಹಸಿರು ಹೊಲ, ತೆಂಗಿನ ಮರಗಳು ಮತ್ತು ಹಾದಿ">
           <figcaption class="caption">
-            <span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿಯ ಹಸಿರು ಪರಿಸರ ಮತ್ತು ಭೂಮಿಯ ನೋಟ</span>
+            <span class="kn">ವಸಿಷ್ಠ ತಪೋವನದ ಹಸಿರು ಪರಿಸರ ಮತ್ತು ಭೂಮಿಯ ನೋಟ</span>
             <span class="en">The green fields and the path through the land</span>
           </figcaption>
         </figure>
         <figure class="reveal">
-          <img src="images/salutations.jpg" width="1024" height="768" alt="ಸಾಧನ ಭೂಮಿಯ ಪವಿತ್ರ ನೆಲಕ್ಕೆ ನಮಸ್ಕಾರ">
+          <img src="images/salutations.jpg" width="1024" height="768" alt="ವಸಿಷ್ಠ ತಪೋವನದ ಪವಿತ್ರ ನೆಲಕ್ಕೆ ನಮಸ್ಕಾರ">
           <figcaption class="caption">
-            <span class="kn">ಸಾಧನ ಭೂಮಿ ಪವಿತ್ರ ನೆಲಕ್ಕೆ ನಮನ</span>
+            <span class="kn">ತಪೋವನದ ಪವಿತ್ರ ನೆಲಕ್ಕೆ ನಮನ</span>
             <span class="en">Salutations to the sacred ground</span>
           </figcaption>
         </figure>
@@ -272,7 +275,7 @@ try {
           <div class="n">1</div>
           <span class="status"><span class="kn">ಪೂರ್ಣಗೊಂಡಿದೆ</span><span class="en">Completed</span></span>
           <h3><span class="kn">ಭೂಮಿ ಖರೀದಿ</span><span class="en">Land</span></h3>
-          <p><span class="kn">ಸಾಧನ ಭೂಮಿಗೆ ಸೂಕ್ತ ಭೂಮಿಯನ್ನು ಖರೀದಿಸುವುದು. ಖರೀದಿಯಾಗಿದೆ.</span><span class="en">Buying land suited to Sadhana Bhoomi. This is done.</span></p>
+          <p><span class="kn">ವಸಿಷ್ಠ ತಪೋವನಕ್ಕೆ ಸೂಕ್ತ ಭೂಮಿಯನ್ನು ಖರೀದಿಸುವುದು. ಖರೀದಿಯಾಗಿದೆ.</span><span class="en">Buying land for Vasishtatapovana. This is done.</span></p>
         </article>
         <article class="phase next reveal">
           <div class="n">2</div>
@@ -363,7 +366,7 @@ try {
       <aside class="pay-card reveal">
           <div class="pay-top">
             <div class="qr">
-              <img src="images/upi-qr.png" width="688" height="688" alt="Mysuru Sadhana Bhoomi seva UPI QR code">
+              <img src="images/upi-qr.png" width="688" height="688" alt="Vasishtatapovana seva UPI QR code">
               <span>Scan &amp; Pay</span>
             </div>
             <div>
@@ -418,12 +421,13 @@ try {
 <footer class="footer">
   <div class="wrap">
     <nav class="footer-pages">
-      <a href="index.html" aria-current="page"><span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ</span><span class="en">Mysuru Sadhana Bhoomi</span></a>
+      <a href="index.html" aria-current="page"><span class="kn">ವಸಿಷ್ಠ ತಪೋವನ</span><span class="en">Vasishtatapovana</span></a>
       <a href="about.html"><span class="kn">ನನ್ನ ಪರಿಚಯ</span><span class="en">About me</span></a>
       <a href="patha.html"><span class="kn">ಪಾಠದ ವೇಳಾಪಟ್ಟಿ</span><span class="en">Patha timetable</span></a>
+      <a href="chintana-manthana.html"><span class="kn">ಚಿಂತನ-ಮಂಥನ</span><span class="en">Chintana-Manthana</span></a>
     </nav>
-    <span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ · K. Shettihalli, Srirangapatna · ಸಾಧನೆ · ಅಧ್ಯಯನ · ಧ್ಯಾನ · ಸೇವೆ</span>
-    <span class="en">Mysuru Sadhana Bhoomi · K. Shettihalli, Srirangapatna · Practice · Study · Meditation · Seva</span>
+    <span class="kn">ವಸಿಷ್ಠ ತಪೋವನ · K. Shettihalli, Srirangapatna · ಸಾಧನೆ · ಅಧ್ಯಯನ · ಧ್ಯಾನ · ಸೇವೆ</span>
+    <span class="en">Vasishtatapovana · K. Shettihalli, Srirangapatna · Practice · Study · Meditation · Seva</span>
   </div>
 </footer>
 
@@ -438,7 +442,7 @@ function setLanguage(language) {
   document.documentElement.lang = english ? "en" : "kn";
   const titles = document.documentElement.dataset;
   document.title = english ? titles.titleEn : titles.titleKn;
-  try { sessionStorage.setItem("msb-lang", language); } catch (e) {}
+  try { sessionStorage.setItem("vtp-lang", language); } catch (e) {}
   nav.classList.remove("open");
 }
 

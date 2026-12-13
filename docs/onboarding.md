@@ -6,7 +6,7 @@ Repository: [github.com/kedar031/mysore-sadhana-bhoomi](https://github.com/kedar
 
 Pages:
 
-- `index.html` — Mysuru Sadhana Bhoomi, the home page
+- `index.html` — Vasishtatapovana, the home page
 - `about.html` — About me
 - `patha.html` — Current activities, including the patha timetable
 
@@ -53,6 +53,7 @@ Then open a pull request on GitHub. Say which page changed and that both languag
 ## While editing
 
 - New text needs both languages. In the HTML, Kannada is inside `class="kn"` and English is inside `class="en"`.
-- About me and Current activities stay on their own pages. Do not add them to the Mysuru Sadhana Bhoomi home page.
+- About me and Current activities stay on their own pages. Do not add them to the Vasishtatapovana home page.
 - Do not change the bank account, the UPI QR, or the phone number unless that was asked for.
 - The activity tracker and this note are for the group. They do not belong on the public website.
+- **Chintana-Manthana catalog:** add a row in `data/chintana-catalog.json` (Kannada and English title and summary, optional `pageUrl`, `transcriptUrl`, `videoUrl`). Put PDFs in `documents/chintana/`. For a reader page, copy `chintana/daana-moola.html` and point `pageUrl` at it. The catalog page lists everything automatically.

@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="styles.css">
 <script>
 try {
-  if (sessionStorage.getItem("msb-lang") === "en") {
+  var savedLang = sessionStorage.getItem("vtp-lang") || sessionStorage.getItem("msb-lang");
+  if (savedLang === "en") {
     document.documentElement.lang = "en";
     document.documentElement.classList.add("lang-en");
     var enTitle = document.documentElement.dataset.titleEn;
@@ -21,9 +22,10 @@ try {
 <body class="has-sitenav">
 <aside class="sitenav">
   <p class="sitenav-label"><span class="kn">ಈ ತಾಣ</span><span class="en">This site</span></p>
-    <a href="index.html"><span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ</span><span class="en">Mysuru Sadhana Bhoomi</span></a>
+    <a href="index.html"><span class="kn">ವಸಿಷ್ಠ ತಪೋವನ</span><span class="en">Vasishtatapovana</span></a>
     <a href="about.html" aria-current="page"><span class="kn">ನನ್ನ ಪರಿಚಯ</span><span class="en">About me</span></a>
     <a href="patha.html"><span class="kn">ಪಾಠದ ವೇಳಾಪಟ್ಟಿ</span><span class="en">Patha timetable</span></a>
+    <a href="chintana-manthana.html"><span class="kn">ಚಿಂತನ-ಮಂಥನ</span><span class="en">Chintana-Manthana</span></a>
 </aside>
 <header class="topbar">
   <div class="wrap nav">
@@ -37,9 +39,10 @@ try {
     </a>
     <nav class="links" id="navlinks">
       <div class="site-links">
-      <a href="index.html"><span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ</span><span class="en">Mysuru Sadhana Bhoomi</span></a>
+      <a href="index.html"><span class="kn">ವಸಿಷ್ಠ ತಪೋವನ</span><span class="en">Vasishtatapovana</span></a>
       <a href="about.html" aria-current="page"><span class="kn">ನನ್ನ ಪರಿಚಯ</span><span class="en">About me</span></a>
       <a href="patha.html"><span class="kn">ಪಾಠದ ವೇಳಾಪಟ್ಟಿ</span><span class="en">Patha timetable</span></a>
+      <a href="chintana-manthana.html"><span class="kn">ಚಿಂತನ-ಮಂಥನ</span><span class="en">Chintana-Manthana</span></a>
       </div>
     </nav>
     <button class="lang-toggle" id="langToggle" type="button">
@@ -294,12 +297,13 @@ try {
 <footer class="footer">
   <div class="wrap">
     <nav class="footer-pages">
-      <a href="index.html"><span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ</span><span class="en">Mysuru Sadhana Bhoomi</span></a>
+      <a href="index.html"><span class="kn">ವಸಿಷ್ಠ ತಪೋವನ</span><span class="en">Vasishtatapovana</span></a>
       <a href="about.html" aria-current="page"><span class="kn">ನನ್ನ ಪರಿಚಯ</span><span class="en">About me</span></a>
       <a href="patha.html"><span class="kn">ಪಾಠದ ವೇಳಾಪಟ್ಟಿ</span><span class="en">Patha timetable</span></a>
+      <a href="chintana-manthana.html"><span class="kn">ಚಿಂತನ-ಮಂಥನ</span><span class="en">Chintana-Manthana</span></a>
     </nav>
-    <span class="kn">ಮೈಸೂರು ಸಾಧನ ಭೂಮಿ · K. Shettihalli, Srirangapatna · ಸಾಧನೆ · ಅಧ್ಯಯನ · ಧ್ಯಾನ · ಸೇವೆ</span>
-    <span class="en">Mysuru Sadhana Bhoomi · K. Shettihalli, Srirangapatna · Practice · Study · Meditation · Seva</span>
+    <span class="kn">ವಸಿಷ್ಠ ತಪೋವನ · K. Shettihalli, Srirangapatna · ಸಾಧನೆ · ಅಧ್ಯಯನ · ಧ್ಯಾನ · ಸೇವೆ</span>
+    <span class="en">Vasishtatapovana · K. Shettihalli, Srirangapatna · Practice · Study · Meditation · Seva</span>
   </div>
 </footer>
 <script>
@@ -313,7 +317,7 @@ function setLanguage(language) {
   document.documentElement.lang = english ? "en" : "kn";
   const titles = document.documentElement.dataset;
   document.title = english ? titles.titleEn : titles.titleKn;
-  try { sessionStorage.setItem("msb-lang", language); } catch (e) {}
+  try { sessionStorage.setItem("vtp-lang", language); } catch (e) {}
   nav.classList.remove("open");
 }
 
