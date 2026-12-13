@@ -635,7 +635,16 @@ tr:last-child td { border-bottom: 0; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.story .btn { color: white; text-decoration: none; }
+.story .btn:not(.outline) {
+  color: #fff;
+  text-decoration: none;
+}
+.story .btn.outline {
+  color: var(--maroon);
+  text-decoration: none;
+  background: #fffdf8;
+}
+.story .btn.outline:hover { color: #fff; }
 .questions {
   background: #f4ead6;
   border-left: 4px solid var(--gold);
@@ -663,21 +672,26 @@ tr:last-child td { border-bottom: 0; }
   color: #5c4e3d;
   text-align: center;
 }
+.catalog-panel {
+  max-width: 680px;
+  margin: 0 auto;
+}
 .chintana-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 16px;
-  max-width: 760px;
-  margin-inline: auto;
+  gap: 18px;
 }
 .chintana-card {
   background: white;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  border-top: 4px solid var(--maroon);
-  padding: 20px 22px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px #36220d0d;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 .chintana-meta {
   display: flex;
@@ -699,20 +713,31 @@ tr:last-child td { border-bottom: 0; }
   font-weight: 600;
 }
 .chintana-card h3 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--maroon);
-  font-size: 26px;
+  font-size: clamp(20px, 2.8vw, 24px);
+  line-height: 1.35;
 }
-.chintana-card p { margin: 0 0 14px; }
+.chintana-card p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+  flex: 1;
+}
 .chintana-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
+  margin-top: auto;
+  padding-top: 4px;
+}
+.chintana-actions .btn {
+  min-width: 7rem;
+  padding: 10px 20px;
 }
 .catalog-toolbar {
-  max-width: 760px;
-  margin: 0 auto 18px;
+  margin: 0 0 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
