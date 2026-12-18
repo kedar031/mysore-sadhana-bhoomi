@@ -58,3 +58,4 @@ Then open a pull request on GitHub. Say which page changed and that both languag
 - Do not change the bank account, the UPI QR, or the phone number unless that was asked for.
 - The activity tracker and this note are for the group. They do not belong on the public website.
 - **Chintana-Manthana:** see **[chintana-manthana.md](./chintana-manthana.md)** (English) for how to add PDFs, catalog JSON, and reader pages.
+- **Home recent update:** edit `data/site-updates.json` (Kannada + English text; optional `showUntil` date). Home page only.

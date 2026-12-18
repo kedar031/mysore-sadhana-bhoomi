@@ -16,6 +16,10 @@ Then visit http://localhost:8000.
 
 English instructions for adding transcripts and notes: **[docs/chintana-manthana.md](docs/chintana-manthana.md)**.
 
+## Home page — recent update strip
+
+Edit **`data/site-updates.json`**. The first visible item is shown under the header on `index.html` only. Each item needs `textKn` / `textEn` and optional `showUntil` (`YYYY-MM-DD`) to hide automatically. Set `"contactLink": true` to append a link to `#contact`.
+
 ## Deploy to Vercel
 
 Import this repository as a static site. The project root is the repository root. No build command is required. The entry page is `index.html`.

@@ -66,6 +66,15 @@ try {
   </div>
 </header>
 
+<div class="site-update" id="siteUpdateBar" hidden role="region" aria-label="Announcement">
+  <div class="site-update-viewport">
+    <div class="site-update-track" id="siteUpdateTrack">
+      <p class="site-update-segment" id="siteUpdateSeg1"></p>
+      <p class="site-update-segment" id="siteUpdateSeg2" aria-hidden="true"></p>
+    </div>
+  </div>
+</div>
+
 <main id="home">
   <section class="hero">
     <div class="wrap hero-grid">
@@ -455,6 +464,63 @@ function setLanguage(language) {
   try { sessionStorage.setItem("vtp-lang", language); } catch (e) {}
   nav.classList.remove("open");
 }
+
+function siteUpdateMarkup(item) {
+  const linkKn = item.contactLink
+    ? ` <a href="${escapeHtml(item.contactHref || "#contact")}">${escapeHtml(item.contactTextKn || "ಸಂಪರ್ಕ ವಿಭಾಗ")}</a> ಕಳುಹಿಸಿ.`
+    : "";
+  const linkEn = item.contactLink
+    ? ` <a href="${escapeHtml(item.contactHref || "#contact")}">${escapeHtml(item.contactTextEn || "contact section")}</a>.`
+    : "";
+  return `<span class="kn">${escapeHtml(item.textKn)}${linkKn}</span><span class="en">${escapeHtml(item.textEn)}${linkEn}</span>`;
+}
+
+function renderSiteUpdate(items) {
+  const bar = document.getElementById("siteUpdateBar");
+  const seg1 = document.getElementById("siteUpdateSeg1");
+  const seg2 = document.getElementById("siteUpdateSeg2");
+  const track = document.getElementById("siteUpdateTrack");
+  if (!bar || !seg1 || !seg2 || items.length === 0) return;
+
+  const html = siteUpdateMarkup(items[0]);
+  seg1.innerHTML = html;
+  seg2.innerHTML = html;
+  bar.hidden = false;
+
+  requestAnimationFrame(() => {
+    const seconds = Math.min(90, Math.max(28, Math.ceil((seg1.scrollWidth || 400) / 45)));
+    if (track) track.style.setProperty("--site-update-duration", `${seconds}s`);
+  });
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function isUpdateItemVisible(item) {
+  if (!item.showUntil) return true;
+  const end = new Date(item.showUntil + "T23:59:59");
+  if (Number.isNaN(end.getTime())) return true;
+  return Date.now() <= end.getTime();
+}
+
+async function loadSiteUpdate() {
+  try {
+    const response = await fetch("data/site-updates.json");
+    if (!response.ok) throw new Error("not ok");
+    const data = await response.json();
+    const items = (data.items || []).filter(isUpdateItemVisible);
+    renderSiteUpdate(items);
+  } catch (e) {
+    /* no strip if file missing */
+  }
+}
+
+loadSiteUpdate();
 
 langToggle.addEventListener("click", () => {
   setLanguage(document.documentElement.classList.contains("lang-en") ? "kn" : "en");
