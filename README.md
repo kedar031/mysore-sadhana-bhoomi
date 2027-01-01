@@ -23,3 +23,5 @@ Edit **`data/site-updates.json`**. The first visible item is shown under the hea
 ## Deploy to Vercel
 
 Import this repository as a static site. The project root is the repository root. No build command is required. The entry page is `index.html`.
+
+Serverless routes in `api/` power optional **Chintana admin** (`/admin/`). Configure env vars per **[docs/admin.md](docs/admin.md)**.

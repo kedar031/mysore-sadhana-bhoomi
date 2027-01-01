@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chintana admin</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .admin-page { max-width: 520px; margin: 48px auto; padding: 0 4vw; }
+  .admin-page h1 { font-size: 1.35rem; color: var(--maroon); }
+  .admin-panel { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-top: 16px; }
+  .admin-panel label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 4px; color: var(--muted); }
+  .admin-panel input, .admin-panel textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+  .admin-panel textarea { min-height: 72px; resize: vertical; }
+  .admin-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .admin-msg { font-size: 14px; margin-top: 12px; color: var(--muted); }
+  .admin-msg.err { color: #9a2c2c; }
+  .admin-note { font-size: 13px; color: var(--muted); margin-top: 20px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="admin-page">
+  <h1>Chintana-Manthana — upload</h1>
+  <p class="admin-note">Password is checked on the server (Vercel). It is not stored in this HTML. Local <code>python3 -m http.server</code> cannot run login unless you use <code>vercel dev</code>.</p>
+
+  <div class="admin-panel" id="loginPanel">
+    <label for="password">Password</label>
+    <input type="password" id="password" autocomplete="current-password">
+    <div class="admin-actions">
+      <button class="btn" type="button" id="loginBtn">Sign in</button>
+    </div>
+    <p class="admin-msg" id="loginMsg" hidden></p>
+  </div>
+
+  <div class="admin-panel" id="uploadPanel" hidden>
+    <label for="entryId">id (slug)</label>
+    <input id="entryId" placeholder="my-topic" pattern="[a-z0-9][a-z0-9-]*">
+
+    <label for="titleKn">titleKn</label>
+    <input id="titleKn">
+
+    <label for="titleEn">titleEn</label>
+    <input id="titleEn">
+
+    <label for="summaryKn">summaryKn</label>
+    <textarea id="summaryKn"></textarea>
+
+    <label for="summaryEn">summaryEn</label>
+    <textarea id="summaryEn"></textarea>
+
+    <label for="compiledKn">compiledByKn (optional)</label>
+    <input id="compiledKn">
+
+    <label for="compiledEn">compiledByEn (optional)</label>
+    <input id="compiledEn">
+
+    <label for="topics">topics (optional, comma-separated)</label>
+    <input id="topics">
+
+    <label for="pdfFile">PDF</label>
+    <input type="file" id="pdfFile" accept="application/pdf,.pdf">
+
+    <div class="admin-actions">
+      <button class="btn" type="button" id="publishBtn">Publish to site</button>
+      <button class="btn outline" type="button" id="logoutBtn">Sign out</button>
+    </div>
+    <p class="admin-msg" id="uploadMsg" hidden></p>
+  </div>
+</div>
+<script>
+const loginPanel = document.getElementById("loginPanel");
+const uploadPanel = document.getElementById("uploadPanel");
+const loginMsg = document.getElementById("loginMsg");
+const uploadMsg = document.getElementById("uploadMsg");
+
+function showMsg(el, text, isErr) {
+  el.textContent = text;
+  el.hidden = !text;
+  el.classList.toggle("err", Boolean(isErr));
+}
+
+async function refreshSession() {
+  const r = await fetch("/api/admin-me");
+  const data = await r.json();
+  if (!data.configured) {
+    showMsg(loginMsg, "Admin API is not configured on this host. Set Vercel env vars (see docs/admin.md).", true);
+    return;
+  }
+  if (data.authenticated) {
+    loginPanel.hidden = true;
+    uploadPanel.hidden = false;
+  }
+}
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  showMsg(loginMsg, "");
+  const r = await fetch("/api/admin-login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ password: document.getElementById("password").value }),
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    showMsg(loginMsg, data.error || "Login failed", true);
+    return;
+  }
+  document.getElementById("password").value = "";
+  await refreshSession();
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  await fetch("/api/admin-login", { method: "DELETE" });
+  uploadPanel.hidden = true;
+  loginPanel.hidden = false;
+});
+
+document.getElementById("publishBtn").addEventListener("click", async () => {
+  showMsg(uploadMsg, "");
+  const file = document.getElementById("pdfFile").files[0];
+  if (!file) {
+    showMsg(uploadMsg, "Choose a PDF", true);
+    return;
+  }
+  const buf = await file.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+  const pdfBase64 = btoa(binary);
+
+  const payload = {
+    id: document.getElementById("entryId").value.trim().toLowerCase(),
+    titleKn: document.getElementById("titleKn").value.trim(),
+    titleEn: document.getElementById("titleEn").value.trim(),
+    summaryKn: document.getElementById("summaryKn").value.trim(),
+    summaryEn: document.getElementById("summaryEn").value.trim(),
+    compiledByKn: document.getElementById("compiledKn").value.trim(),
+    compiledByEn: document.getElementById("compiledEn").value.trim(),
+    topics: document.getElementById("topics").value.trim(),
+    pdfBase64,
+  };
+
+  const r = await fetch("/api/admin-chintana", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    showMsg(uploadMsg, data.error || "Publish failed", true);
+    return;
+  }
+  showMsg(uploadMsg, `Published: ${data.pageUrl}`, false);
+});
+
+refreshSession();
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@ Every public entry needs **both Kannada and English** text in the catalog (title
 ## Quick checklist
 
 1. Add the file (usually a PDF) under `documents/chintana/`.
-2. (Recommended) Add a reader page under `chintana/` by copying `chintana/daana-moola.html`.
+2. Set `"pageUrl": "chintana/read.html?id=your-id"` — one shared reader loads the PDF from the catalog (no new HTML per article).
 3. Add one object to the `items` array in `data/chintana-catalog.json`.
 4. Set the top-level `updated` date in that JSON file.
 5. Preview locally, then open a pull request (do not push straight to `main`).
@@ -19,20 +19,13 @@ Every public entry needs **both Kannada and English** text in the catalog (title
 
 Other formats are possible if you link to them from `transcriptUrl`, but PDF + embedded reader is what we use today.
 
-## Step 2 — Reader page (optional but recommended)
+## Step 2 — Reader page
 
-A reader page gives a nice on-site experience (embedded PDF, download button, bilingual chrome).
+Use the shared reader: **`chintana/read.html?id=your-id`** (must match the catalog `id` and `transcriptUrl` PDF).
 
-1. Copy `chintana/daana-moola.html` to `chintana/your-topic.html`.
-2. Update in that file:
-   - `data-title-kn` / `data-title-en` on `<html>`
-   - `<title>` and `<meta name="description">`
-   - Brand subtitle (`<small>` under the header)
-   - Section heading and `transcript-meta` (source, compiler, date)
-   - All paths to the PDF (`../documents/chintana/your-topic.pdf`)
-   - Kannada/English strings in `<span class="kn">` and `<span class="en">` pairs (same pattern as the rest of the site)
+Legacy per-article pages (e.g. `chintana/daana-moola.html`) still work but new entries should use `read.html`.
 
-You can skip the reader page and only set `transcriptUrl` in the catalog; the catalog will still show a PDF link.
+You can omit `pageUrl` and only set `transcriptUrl`; the catalog will still show a PDF link.
 
 ## Step 3 — Catalog entry
 
@@ -66,7 +59,7 @@ Example (abbreviated):
   "compiledByEn": "…",
   "topics": ["dana"],
   "status": "published",
-  "pageUrl": "chintana/daana-moola.html",
+  "pageUrl": "chintana/read.html?id=dana",
   "transcriptUrl": "documents/chintana/daana-moola.pdf",
   "videoUrl": ""
 }
@@ -87,7 +80,7 @@ python3 -m http.server 8000
 Visit:
 
 - http://localhost:8000/chintana-manthana.html — catalog and search
-- http://localhost:8000/chintana/your-topic.html — reader page
+- http://localhost:8000/chintana/read.html?id=your-id — reader page
 
 Toggle **English** / **ಕನ್ನಡ** and check both languages on the reader page.
 
@@ -98,3 +91,29 @@ Follow the usual workflow in [onboarding.md](./onboarding.md): branch, commit, p
 ## Sending content without GitHub
 
 You can send the PDF, titles, summaries (Kannada + English), and optional video link in the group. Someone with repo access can add the files and JSON entry for you.
+
+## Self-service (inbox + script)
+
+For contributors who can use git but should not hand-edit JSON:
+
+1. Put the PDF in **`documents/chintana/inbox/`** with a slug filename (`my-topic.pdf`).
+2. Add a row to **`documents/chintana/inbox/manifest.csv`** (titles and summaries in KN + EN). See **`documents/chintana/inbox/README.md`**.
+3. Run **`python3 scripts/sync-chintana-inbox.py`** — copies PDFs and updates `data/chintana-catalog.json`.
+4. Open a pull request.
+
+### Fully non-technical upload (options)
+
+The site is static on GitHub, so there is no “upload button” on the live website without adding a backend. Practical options:
+
+| Approach | Who uploads | You approve |
+|----------|-------------|-------------|
+| **Inbox + PR** (above) | Collaborator with GitHub | Review PR |
+| **WhatsApp / group** | Anyone sends PDF + KN/EN text | You or a peer runs inbox/JSON |
+| **Google Form → Sheet** | Anyone fills form + Drive link | Weekly: copy into inbox/JSON |
+| **GitHub issue template** | Collaborator attaches PDF | You merge via script |
+
+A future step could be a small **GitHub Action** that builds the catalog when a PR only touches `inbox/` + `manifest.csv`.
+
+### Password admin (Vercel, no database)
+
+Trusted editors can use **`/admin/`** after **[admin.md](./admin.md)** env setup. Password is verified with a **SHA-256 hash in Vercel env**, not in the repo.
