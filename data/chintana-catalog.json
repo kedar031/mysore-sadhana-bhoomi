@@ -11,10 +11,87 @@
       "summaryEn": "Reflection on accepting dana: purity of wealth, adharmic sources, varnasankara, and dharma sankata — in light of Tattva Pradeepa and the Gita.",
       "compiledByKn": "ಶ್ರೀ ಬಿಂದುಮಾಧವ",
       "compiledByEn": "Sri BinduMadhav",
-      "topics": ["dana", "ethics"],
+      "topics": [
+        "dana",
+        "ethics"
+      ],
       "status": "published",
       "pageUrl": "chintana/read.html?id=dana",
       "transcriptUrl": "documents/chintana/daana-moola.pdf",
+      "videoUrl": ""
+    },
+    {
+      "id": "guri-guru-maarga",
+      "titleKn": "ಗುರಿ · ಗುರು · ಮಾರ್ಗ",
+      "titleEn": "Goal, guru and path",
+      "granthaKn": "ಪಾಠ ಚರ್ಚೆ",
+      "granthaEn": "Patha discussion",
+      "summaryKn": "ಆಧ್ಯಾತ್ಮಿಕ ಗುರಿ, ಗುರು ಶಿಷ್ಯ ಸಂಬಂಧ ಮತ್ತು ಮಾರ್ಗದ ಬಗ್ಗೆ ಚಿಂತನೆ.",
+      "summaryEn": "On spiritual goal, the guru–disciple relation, and the path.",
+      "compiledByKn": "ಶ್ರೀ ಬಿಂದುಮಾಧವ",
+      "compiledByEn": "Sri BinduMadhav",
+      "topics": [
+        "guru",
+        "sadhana"
+      ],
+      "status": "published",
+      "pageUrl": "chintana/read.html?id=guri-guru-maarga",
+      "transcriptUrl": "documents/chintana/guri-guru-maarga.pdf",
+      "videoUrl": ""
+    },
+    {
+      "id": "bharatakke-aahvaana",
+      "titleKn": "ಭಾರತಕ್ಕೆ ಆಹ್ವಾನ",
+      "titleEn": "Invitation to Bharata",
+      "granthaKn": "ಪಾಠ ಚರ್ಚೆ",
+      "granthaEn": "Patha discussion",
+      "summaryKn": "ಭಾರತ ಭೂಮಿ, ಧರ್ಮ ಮತ್ತು ಸಾಧಕರ ಕರ್ತವ್ಯದ ದೃಷ್ಟಿಯಿಂದ ಚಿಂತನೆ.",
+      "summaryEn": "Reflection on Bharata, dharma and the seeker's calling.",
+      "compiledByKn": "ಶ್ರೀ ಬಿಂದುಮಾಧವ",
+      "compiledByEn": "Sri BinduMadhav",
+      "topics": [
+        "bharata",
+        "dharma"
+      ],
+      "status": "published",
+      "pageUrl": "chintana/read.html?id=bharatakke-aahvaana",
+      "transcriptUrl": "documents/chintana/bharatakke-aahvaana.pdf",
+      "videoUrl": ""
+    },
+    {
+      "id": "kamya-karma",
+      "titleKn": "ಕಾಮ್ಯ ಕರ್ಮ",
+      "titleEn": "Kamya karma",
+      "granthaKn": "ಪಾಠ ಚರ್ಚೆ",
+      "granthaEn": "Patha discussion",
+      "summaryKn": "ಕಾಮ್ಯ ಕರ್ಮದ ಅರ್ಥ, ಪರಿಣಾಮ ಮತ್ತು ಶಾಸ್ತ್ರದ ದೃಷ್ಟಿಯಿಂದ ಚಿಂತನೆ.",
+      "summaryEn": "Reflection on kamya karma — desire-driven action — in light of the shastras.",
+      "compiledByKn": "ಶ್ರೀ ಬಿಂದುಮಾಧವ",
+      "compiledByEn": "Sri BinduMadhav",
+      "topics": [
+        "karma"
+      ],
+      "status": "published",
+      "pageUrl": "chintana/read.html?id=kamya-karma",
+      "transcriptUrl": "documents/chintana/kamya-karma.pdf",
+      "videoUrl": ""
+    },
+    {
+      "id": "neem-karoli-baba",
+      "titleKn": "ನೀಂ ಕರೋಲಿ ಬಾಬಾ",
+      "titleEn": "Neem Karoli Baba",
+      "granthaKn": "ಪಾಠ ಚರ್ಚೆ",
+      "granthaEn": "Patha discussion",
+      "summaryKn": "ನೀಂ ಕರೋಲಿ ಬಾಬಾರ ಜೀವನ ಮತ್ತು ಭಕ್ತಿಮಾರ್ಗದ ಕುರಿತು ಪಾಠದಲ್ಲಿ ಚರ್ಚೆ.",
+      "summaryEn": "Patha discussion on Neem Karoli Baba and the way of bhakti.",
+      "compiledByKn": "ಶ್ರೀ ಬಿಂದುಮಾಧವ",
+      "compiledByEn": "Sri BinduMadhav",
+      "topics": [
+        "bhakti"
+      ],
+      "status": "published",
+      "pageUrl": "chintana/read.html?id=neem-karoli-baba",
+      "transcriptUrl": "documents/chintana/neem-karoli-baba.pdf",
       "videoUrl": ""
     },
     {
@@ -27,10 +104,28 @@
       "summaryEn": "Reflection on the purpose of dharma — notes from patha discussion.",
       "compiledByKn": "ಶ್ರೀ ಬಿಂದುಮಾಧವ",
       "compiledByEn": "Sri BinduMadhav",
-      "topics": ["dharma"],
+      "topics": [
+        "dharma"
+      ],
       "status": "published",
       "pageUrl": "chintana/read.html?id=dharma-uddesha",
       "transcriptUrl": "documents/chintana/dharma-uddesha.pdf",
+      "videoUrl": ""
+    },
+    {
+      "id": "test-entry",
+      "titleKn": "ಸೆಲ್ಫ್ ಸರ್ವಿಸ್ ಟೆಸ್ಟ್",
+      "titleEn": "Self Service Test",
+      "granthaKn": "ಪಾಠ ಚರ್ಚೆ",
+      "granthaEn": "Patha discussion",
+      "summaryKn": "ಸೆಲ್ಫ್ ಸರ್ವಿಸ್ ಟೆಸ್ಟ್",
+      "summaryEn": "ಸೆಲ್ಫ್ ಸರ್ವಿಸ್ ಟೆಸ್ಟ್",
+      "compiledByKn": "",
+      "compiledByEn": "",
+      "topics": [],
+      "status": "published",
+      "pageUrl": "chintana/read.html?id=test-entry",
+      "transcriptUrl": "documents/chintana/test-entry.pdf",
       "videoUrl": ""
     },
     {
@@ -43,7 +138,10 @@
       "summaryEn": "Why shastric study matters, and where we lose the way when we set it aside.",
       "compiledByKn": "ಶ್ರೀ ಬಿಂದುಮಾಧವ",
       "compiledByEn": "Sri BinduMadhav",
-      "topics": ["adhyayana", "shastra"],
+      "topics": [
+        "adhyayana",
+        "shastra"
+      ],
       "status": "published",
       "pageUrl": "chintana/read.html?id=shastra-odbeda-kaneya",
       "transcriptUrl": "documents/chintana/shastra-odbeda-kaneya.pdf",
@@ -59,74 +157,13 @@
       "summaryEn": "Notes on ritual bath, anusandhana and daily observance from patha.",
       "compiledByKn": "ಶ್ರೀ ಬಿಂದುಮಾಧವ",
       "compiledByEn": "Sri BinduMadhav",
-      "topics": ["anusandhana", "nitya"],
+      "topics": [
+        "anusandhana",
+        "nitya"
+      ],
       "status": "published",
       "pageUrl": "chintana/read.html?id=snaana-anusandhaana",
       "transcriptUrl": "documents/chintana/snaana-anusandhaana.pdf",
-      "videoUrl": ""
-    },
-    {
-      "id": "bharatakke-aahvaana",
-      "titleKn": "ಭಾರತಕ್ಕೆ ಆಹ್ವಾನ",
-      "titleEn": "Invitation to Bharata",
-      "granthaKn": "ಪಾಠ ಚರ್ಚೆ",
-      "granthaEn": "Patha discussion",
-      "summaryKn": "ಭಾರತ ಭೂಮಿ, ಧರ್ಮ ಮತ್ತು ಸಾಧಕರ ಕರ್ತವ್ಯದ ದೃಷ್ಟಿಯಿಂದ ಚಿಂತನೆ.",
-      "summaryEn": "Reflection on Bharata, dharma and the seeker's calling.",
-      "compiledByKn": "ಶ್ರೀ ಬಿಂದುಮಾಧವ",
-      "compiledByEn": "Sri BinduMadhav",
-      "topics": ["bharata", "dharma"],
-      "status": "published",
-      "pageUrl": "chintana/read.html?id=bharatakke-aahvaana",
-      "transcriptUrl": "documents/chintana/bharatakke-aahvaana.pdf",
-      "videoUrl": ""
-    },
-    {
-      "id": "neem-karoli-baba",
-      "titleKn": "ನೀಂ ಕರೋಲಿ ಬಾಬಾ",
-      "titleEn": "Neem Karoli Baba",
-      "granthaKn": "ಪಾಠ ಚರ್ಚೆ",
-      "granthaEn": "Patha discussion",
-      "summaryKn": "ನೀಂ ಕರೋಲಿ ಬಾಬಾರ ಜೀವನ ಮತ್ತು ಭಕ್ತಿಮಾರ್ಗದ ಕುರಿತು ಪಾಠದಲ್ಲಿ ಚರ್ಚೆ.",
-      "summaryEn": "Patha discussion on Neem Karoli Baba and the way of bhakti.",
-      "compiledByKn": "ಶ್ರೀ ಬಿಂದುಮಾಧವ",
-      "compiledByEn": "Sri BinduMadhav",
-      "topics": ["bhakti"],
-      "status": "published",
-      "pageUrl": "chintana/read.html?id=neem-karoli-baba",
-      "transcriptUrl": "documents/chintana/neem-karoli-baba.pdf",
-      "videoUrl": ""
-    },
-    {
-      "id": "guri-guru-maarga",
-      "titleKn": "ಗುರಿ · ಗುರು · ಮಾರ್ಗ",
-      "titleEn": "Goal, guru and path",
-      "granthaKn": "ಪಾಠ ಚರ್ಚೆ",
-      "granthaEn": "Patha discussion",
-      "summaryKn": "ಆಧ್ಯಾತ್ಮಿಕ ಗುರಿ, ಗುರು ಶಿಷ್ಯ ಸಂಬಂಧ ಮತ್ತು ಮಾರ್ಗದ ಬಗ್ಗೆ ಚಿಂತನೆ.",
-      "summaryEn": "On spiritual goal, the guru–disciple relation, and the path.",
-      "compiledByKn": "ಶ್ರೀ ಬಿಂದುಮಾಧವ",
-      "compiledByEn": "Sri BinduMadhav",
-      "topics": ["guru", "sadhana"],
-      "status": "published",
-      "pageUrl": "chintana/read.html?id=guri-guru-maarga",
-      "transcriptUrl": "documents/chintana/guri-guru-maarga.pdf",
-      "videoUrl": ""
-    },
-    {
-      "id": "kamya-karma",
-      "titleKn": "ಕಾಮ್ಯ ಕರ್ಮ",
-      "titleEn": "Kamya karma",
-      "granthaKn": "ಪಾಠ ಚರ್ಚೆ",
-      "granthaEn": "Patha discussion",
-      "summaryKn": "ಕಾಮ್ಯ ಕರ್ಮದ ಅರ್ಥ, ಪರಿಣಾಮ ಮತ್ತು ಶಾಸ್ತ್ರದ ದೃಷ್ಟಿಯಿಂದ ಚಿಂತನೆ.",
-      "summaryEn": "Reflection on kamya karma — desire-driven action — in light of the shastras.",
-      "compiledByKn": "ಶ್ರೀ ಬಿಂದುಮಾಧವ",
-      "compiledByEn": "Sri BinduMadhav",
-      "topics": ["karma"],
-      "status": "published",
-      "pageUrl": "chintana/read.html?id=kamya-karma",
-      "transcriptUrl": "documents/chintana/kamya-karma.pdf",
       "videoUrl": ""
     }
   ]
