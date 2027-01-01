@@ -383,6 +383,28 @@ h2 {
   gap: 12px;
   margin: 22px 0 0;
 }
+.story .land-actions {
+  justify-content: flex-start;
+  margin: 14px 0 0;
+}
+.activity-highlight {
+  margin: 28px 0;
+  padding: 18px 20px;
+  background: #f4ead6;
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+}
+.activity-highlight h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: var(--maroon);
+}
+.activity-highlight-title {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+  color: var(--maroon);
+}
+.activity-highlight p { margin: 0; }
 .contact .contact-place {
   margin: 4px 0 0;
   background: #ffffff14;
