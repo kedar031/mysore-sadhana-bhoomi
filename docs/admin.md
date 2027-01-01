@@ -8,6 +8,10 @@ You can run a small **password-protected admin** on Vercel without Firestore or 
 
 Public URL (after deploy): **`/admin/`** — not linked from the site menu. `noindex` is set on the page.
 
+After **publish** or **delete**, the browser goes to **`/admin/done.html`** so the form is not left filled (avoids accidental republish).
+
+**Delete:** on the admin page, use the red **Delete entry** section — enter the catalog `id`, check the box, confirm. Removes the JSON row and the PDF under `documents/chintana/` (uses `transcriptUrl` from the catalog).
+
 ## What does *not* work
 
 | Approach | Problem |

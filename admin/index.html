@@ -7,9 +7,11 @@
 <title>Chintana admin</title>
 <link rel="stylesheet" href="../styles.css">
 <style>
-  .admin-page { max-width: 520px; margin: 48px auto; padding: 0 4vw; }
+  .admin-page { max-width: 520px; margin: 48px auto; padding: 0 4vw 48px; }
   .admin-page h1 { font-size: 1.35rem; color: var(--maroon); }
+  .admin-page h2 { font-size: 1rem; color: var(--maroon); margin: 0 0 8px; }
   .admin-panel { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-top: 16px; }
+  .admin-panel.danger { border-color: #d4a0a0; background: #fffafa; }
   .admin-panel label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 4px; color: var(--muted); }
   .admin-panel input, .admin-panel textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
   .admin-panel textarea { min-height: 72px; resize: vertical; }
@@ -17,12 +19,14 @@
   .admin-msg { font-size: 14px; margin-top: 12px; color: var(--muted); }
   .admin-msg.err { color: #9a2c2c; }
   .admin-note { font-size: 13px; color: var(--muted); margin-top: 20px; line-height: 1.5; }
+  .admin-check { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: 14px; }
+  .admin-check input { width: auto; margin-top: 3px; }
 </style>
 </head>
 <body>
 <div class="admin-page">
-  <h1>Chintana-Manthana — upload</h1>
-  <p class="admin-note">Password is checked on the server (Vercel). It is not stored in this HTML. Local <code>python3 -m http.server</code> cannot run login unless you use <code>vercel dev</code>.</p>
+  <h1>Chintana-Manthana — admin</h1>
+  <p class="admin-note">Password is checked on the server (Vercel). After publish or delete you are taken to a confirmation page.</p>
 
   <div class="admin-panel" id="loginPanel">
     <label for="password">Password</label>
@@ -33,46 +37,67 @@
     <p class="admin-msg" id="loginMsg" hidden></p>
   </div>
 
-  <div class="admin-panel" id="uploadPanel" hidden>
-    <label for="entryId">id (slug)</label>
-    <input id="entryId" placeholder="my-topic" pattern="[a-z0-9][a-z0-9-]*">
+  <div id="tools" hidden>
+    <div class="admin-panel" id="uploadPanel">
+      <h2>Publish</h2>
+      <label for="entryId">id (slug)</label>
+      <input id="entryId" placeholder="my-topic" pattern="[a-z0-9][a-z0-9-]*">
 
-    <label for="titleKn">titleKn</label>
-    <input id="titleKn">
+      <label for="titleKn">titleKn</label>
+      <input id="titleKn">
 
-    <label for="titleEn">titleEn</label>
-    <input id="titleEn">
+      <label for="titleEn">titleEn</label>
+      <input id="titleEn">
 
-    <label for="summaryKn">summaryKn</label>
-    <textarea id="summaryKn"></textarea>
+      <label for="summaryKn">summaryKn</label>
+      <textarea id="summaryKn"></textarea>
 
-    <label for="summaryEn">summaryEn</label>
-    <textarea id="summaryEn"></textarea>
+      <label for="summaryEn">summaryEn</label>
+      <textarea id="summaryEn"></textarea>
 
-    <label for="compiledKn">compiledByKn (optional)</label>
-    <input id="compiledKn">
+      <label for="compiledKn">compiledByKn (optional)</label>
+      <input id="compiledKn">
 
-    <label for="compiledEn">compiledByEn (optional)</label>
-    <input id="compiledEn">
+      <label for="compiledEn">compiledByEn (optional)</label>
+      <input id="compiledEn">
 
-    <label for="topics">topics (optional, comma-separated)</label>
-    <input id="topics">
+      <label for="topics">topics (optional, comma-separated)</label>
+      <input id="topics">
 
-    <label for="pdfFile">PDF</label>
-    <input type="file" id="pdfFile" accept="application/pdf,.pdf">
+      <label for="pdfFile">PDF</label>
+      <input type="file" id="pdfFile" accept="application/pdf,.pdf">
 
-    <div class="admin-actions">
-      <button class="btn" type="button" id="publishBtn">Publish to site</button>
-      <button class="btn outline" type="button" id="logoutBtn">Sign out</button>
+      <div class="admin-actions">
+        <button class="btn" type="button" id="publishBtn">Publish to site</button>
+        <button class="btn outline" type="button" id="logoutBtn">Sign out</button>
+      </div>
+      <p class="admin-msg" id="uploadMsg" hidden></p>
     </div>
-    <p class="admin-msg" id="uploadMsg" hidden></p>
+
+    <div class="admin-panel danger" id="deletePanel">
+      <h2>Delete entry</h2>
+      <p class="admin-note" style="margin-top:0">Removes the catalog row and the PDF under <code>documents/chintana/</code>. Cannot be undone from this UI.</p>
+      <label for="deleteId">id to delete</label>
+      <input id="deleteId" placeholder="test-entry">
+      <label class="admin-check">
+        <input type="checkbox" id="deleteConfirm">
+        <span>I understand this will remove the entry from the live site.</span>
+      </label>
+      <div class="admin-actions">
+        <button class="btn" type="button" id="deleteBtn" style="background:#8b2e2e;border-color:#8b2e2e">Delete from site</button>
+      </div>
+      <p class="admin-msg" id="deleteMsg" hidden></p>
+    </div>
   </div>
 </div>
 <script>
 const loginPanel = document.getElementById("loginPanel");
-const uploadPanel = document.getElementById("uploadPanel");
+const tools = document.getElementById("tools");
 const loginMsg = document.getElementById("loginMsg");
 const uploadMsg = document.getElementById("uploadMsg");
+const deleteMsg = document.getElementById("deleteMsg");
+const publishBtn = document.getElementById("publishBtn");
+const deleteBtn = document.getElementById("deleteBtn");
 
 function showMsg(el, text, isErr) {
   el.textContent = text;
@@ -89,7 +114,7 @@ async function refreshSession() {
   }
   if (data.authenticated) {
     loginPanel.hidden = true;
-    uploadPanel.hidden = false;
+    tools.hidden = false;
   }
 }
 
@@ -111,7 +136,7 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   await fetch("/api/admin-login", { method: "DELETE" });
-  uploadPanel.hidden = true;
+  tools.hidden = true;
   loginPanel.hidden = false;
 });
 
@@ -122,35 +147,73 @@ document.getElementById("publishBtn").addEventListener("click", async () => {
     showMsg(uploadMsg, "Choose a PDF", true);
     return;
   }
-  const buf = await file.arrayBuffer();
-  const bytes = new Uint8Array(buf);
-  let binary = "";
-  for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
-  const pdfBase64 = btoa(binary);
+  publishBtn.disabled = true;
+  publishBtn.textContent = "Publishing…";
+  try {
+    const buf = await file.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+    const pdfBase64 = btoa(binary);
 
-  const payload = {
-    id: document.getElementById("entryId").value.trim().toLowerCase(),
-    titleKn: document.getElementById("titleKn").value.trim(),
-    titleEn: document.getElementById("titleEn").value.trim(),
-    summaryKn: document.getElementById("summaryKn").value.trim(),
-    summaryEn: document.getElementById("summaryEn").value.trim(),
-    compiledByKn: document.getElementById("compiledKn").value.trim(),
-    compiledByEn: document.getElementById("compiledEn").value.trim(),
-    topics: document.getElementById("topics").value.trim(),
-    pdfBase64,
-  };
+    const payload = {
+      id: document.getElementById("entryId").value.trim().toLowerCase(),
+      titleKn: document.getElementById("titleKn").value.trim(),
+      titleEn: document.getElementById("titleEn").value.trim(),
+      summaryKn: document.getElementById("summaryKn").value.trim(),
+      summaryEn: document.getElementById("summaryEn").value.trim(),
+      compiledByKn: document.getElementById("compiledKn").value.trim(),
+      compiledByEn: document.getElementById("compiledEn").value.trim(),
+      topics: document.getElementById("topics").value.trim(),
+      pdfBase64,
+    };
 
-  const r = await fetch("/api/admin-chintana", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) {
-    showMsg(uploadMsg, data.error || "Publish failed", true);
+    const r = await fetch("/api/admin-chintana", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      showMsg(uploadMsg, data.error || "Publish failed", true);
+      return;
+    }
+    window.location.assign(`done.html?action=published&id=${encodeURIComponent(data.id)}`);
+  } finally {
+    publishBtn.disabled = false;
+    publishBtn.textContent = "Publish to site";
+  }
+});
+
+document.getElementById("deleteBtn").addEventListener("click", async () => {
+  showMsg(deleteMsg, "");
+  if (!document.getElementById("deleteConfirm").checked) {
+    showMsg(deleteMsg, "Check the confirmation box first", true);
     return;
   }
-  showMsg(uploadMsg, `Published: ${data.pageUrl}`, false);
+  const id = document.getElementById("deleteId").value.trim().toLowerCase();
+  if (!id) {
+    showMsg(deleteMsg, "Enter the id to delete", true);
+    return;
+  }
+  deleteBtn.disabled = true;
+  deleteBtn.textContent = "Deleting…";
+  try {
+    const r = await fetch("/api/admin-chintana-delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, confirm: true }),
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      showMsg(deleteMsg, data.error || "Delete failed", true);
+      return;
+    }
+    window.location.assign(`done.html?action=deleted&id=${encodeURIComponent(data.id)}`);
+  } finally {
+    deleteBtn.disabled = false;
+    deleteBtn.textContent = "Delete from site";
+  }
 });
 
 refreshSession();

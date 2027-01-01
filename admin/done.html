@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chintana admin — done</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .admin-done {
+    max-width: 480px;
+    margin: 12vh auto;
+    padding: 32px 28px;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 12px 40px #36220d12;
+  }
+  .admin-done h1 { color: var(--maroon); font-size: 1.45rem; margin: 0 0 8px; }
+  .admin-done p { color: var(--muted); margin: 0 0 22px; line-height: 1.55; }
+  .admin-done .actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+  .admin-done code { font-size: 0.92em; }
+</style>
+</head>
+<body>
+<div class="admin-done" id="card">
+  <h1 id="headline">Done</h1>
+  <p id="detail"></p>
+  <div class="actions" id="actions"></div>
+</div>
+<script>
+const params = new URLSearchParams(window.location.search);
+const action = params.get("action");
+const id = (params.get("id") || "").trim();
+
+const headline = document.getElementById("headline");
+const detail = document.getElementById("detail");
+const actions = document.getElementById("actions");
+
+function link(href, label, outline) {
+  const a = document.createElement("a");
+  a.href = href;
+  a.className = outline ? "btn outline" : "btn";
+  a.textContent = label;
+  return a;
+}
+
+if (action === "published" && id) {
+  headline.textContent = "Published";
+  detail.innerHTML = `Entry <code>${id}</code> is on the site. The catalog will refresh after the next deploy (usually within a minute).`;
+  actions.appendChild(link(`../chintana/read.html?id=${encodeURIComponent(id)}`, "View entry"));
+  actions.appendChild(link("../chintana-manthana.html", "Open catalog", true));
+  actions.appendChild(link("index.html", "Upload another", true));
+} else if (action === "deleted" && id) {
+  headline.textContent = "Deleted";
+  detail.innerHTML = `Entry <code>${id}</code> was removed from the catalog and its PDF (if stored under <code>documents/chintana/</code>).`;
+  actions.appendChild(link("../chintana-manthana.html", "Open catalog"));
+  actions.appendChild(link("index.html", "Back to admin", true));
+} else {
+  headline.textContent = "Admin";
+  detail.textContent = "Nothing to show.";
+  actions.appendChild(link("index.html", "Back to admin"));
+}
+</script>
+</body>
+</html>

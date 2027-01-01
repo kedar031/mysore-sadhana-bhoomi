@@ -1,35 +1,7 @@
 const { isAdminRequest, json } = require("./_util");
+const { repoParts, gitBranch, gh, readCatalog, writeCatalog } = require("./_github");
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,62}$/;
-
-function repoParts() {
-  const slug = process.env.GITHUB_REPO || "";
-  const [owner, repo] = slug.split("/");
-  if (!owner || !repo) return null;
-  return { owner, repo, token: process.env.GITHUB_TOKEN || "" };
-}
-
-async function gh(path, { method = "GET", body } = {}) {
-  const parts = repoParts();
-  if (!parts?.token) throw new Error("GitHub not configured");
-  const url = `https://api.github.com/repos/${parts.owner}/${parts.repo}/contents/${path}`;
-  const response = await fetch(url, {
-    method,
-    headers: {
-      Authorization: `Bearer ${parts.token}`,
-      Accept: "application/vnd.github+json",
-      "Content-Type": "application/json",
-      "User-Agent": "vasishtatapovana-admin",
-    },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const msg = data.message || response.statusText;
-    throw new Error(msg);
-  }
-  return data;
-}
 
 function catalogItem(fields) {
   const id = fields.id;
@@ -90,19 +62,10 @@ module.exports = async function handler(req, res) {
   }
 
   const pdfPath = `documents/chintana/${id}.pdf`;
-  const catalogPath = "data/chintana-catalog.json";
-  const branch = process.env.ADMIN_GIT_BRANCH || "main";
+  const branch = gitBranch();
 
   try {
-    let catalogSha;
-    let catalog = { updated: new Date().toISOString().slice(0, 10), items: [] };
-    try {
-      const existing = await gh(catalogPath);
-      catalogSha = existing.sha;
-      catalog = JSON.parse(Buffer.from(existing.content, "base64").toString("utf8"));
-    } catch (e) {
-      if (!String(e.message).includes("Not Found")) throw e;
-    }
+    const { catalog, sha: catalogSha } = await readCatalog();
 
     const item = catalogItem({ ...body, id });
     const items = (catalog.items || []).filter((row) => row.id !== id);
@@ -126,13 +89,7 @@ module.exports = async function handler(req, res) {
     if (pdfSha) pdfBody.sha = pdfSha;
     await gh(pdfPath, { method: "PUT", body: pdfBody });
 
-    const catBody = {
-      message: `admin: catalog entry ${id}`,
-      content: Buffer.from(JSON.stringify(catalog, null, 2) + "\n", "utf8").toString("base64"),
-      branch,
-    };
-    if (catalogSha) catBody.sha = catalogSha;
-    await gh(catalogPath, { method: "PUT", body: catBody });
+    await writeCatalog(catalog, catalogSha, `admin: catalog entry ${id}`);
 
     json(res, 200, {
       ok: true,
